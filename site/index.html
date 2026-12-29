@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aline's Vitality</title>
+<meta name="claude:search" content="Website for Aline's Vitality, fresh pressed juice in metro Detroit. The first screen is a burgundy juice kitchen with a marked place for Aline's photo. A visitor answers four short questions while a bottle fills with juice, then sees a label painted from their own mix and asks Aline to call. Below are her story, the weekly routine, four juices and six finishes, a label that moves when scanned, a free morning book, office drops and sample reviews.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fresh pressed juice, made around you by Aline and brought to your door every week in metro Detroit.">
+<meta name="theme-color" content="#4a1622">
+<script>if(location.hash==='#my-juice')location.replace('juice.html')</script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#talk">Skip to talking to Aline</a>
+<header>
+  <a class="logo" href="#top" data-logo data-line aria-label="Aline's Vitality, home"></a>
+  <nav aria-label="Main"><a href="#aline">Meet Aline</a><a href="#week">How it works</a><a href="#juices">The juices</a><a href="#book">Free book</a><a class="go" href="#talk">Talk to Aline</a></nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <svg class="scene" id="scene" viewBox="0 0 2720 1530" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A bright juice kitchen with a deep red wall, a press running and a crate of fresh produce"></svg>
+  <div class="say">
+    <h1>Aline makes your juice.</h1>
+    <p>She calls you, learns what you like, and presses it for you every week. Delivered cold in metro Detroit.</p>
+    <a class="btn light" href="#talk">Talk to Aline</a>
+  </div>
+</section>
+
+<section class="talk" id="talk" aria-label="Tell Aline about you">
+  <svg class="stage" id="stage" viewBox="0 0 2720 1530" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="panel" id="panel">
+    <form id="q" novalidate>
+      <div class="step" data-s="0">
+        <h2><label for="name">First, who’s it for?</label></h2>
+        <p>Aline puts your name on every bottle.</p>
+        <input id="name" type="text" maxlength="14" autocomplete="given-name" placeholder="First name">
+      </div>
+      <div class="step" data-s="1" hidden>
+        <h2><label for="day">What are your mornings like?</label></h2>
+        <p>Say it the way you’d tell a friend.</p>
+        <textarea id="day" rows="3" maxlength="400" placeholder="Up at 5, two kids, coffee in the car"></textarea>
+        <button class="mic" id="mic" type="button" hidden aria-pressed="false"><i></i><span>Say it instead</span></button>
+      </div>
+      <div class="step" data-s="2" hidden>
+        <h2 id="lq">What do you like to taste?</h2>
+        <p>Pick as many as you want.</p>
+        <div class="chips" id="likes" role="group" aria-labelledby="lq"></div>
+      </div>
+      <div class="step" data-s="3" hidden>
+        <h2><label for="avoid">Anything you can’t have?</label></h2>
+        <p>Allergies, medicine, or something you just can’t stand.</p>
+        <textarea id="avoid" rows="3" maxlength="400" placeholder="Leave it blank if there’s nothing"></textarea>
+      </div>
+      <div class="moves"><button class="btn" id="next" type="submit">Next</button><button class="back" id="prev" type="button" hidden>Back</button></div>
+    </form>
+    <div class="result" id="result" hidden tabindex="-1">
+      <h2 id="rh"></h2>
+      <p id="rp"></p>
+      <ul id="why"></ul>
+      <p class="flag" id="flag" hidden></p>
+      <details id="change"><summary>Change it</summary>
+        <fieldset><legend>Juice</legend><div class="chips" id="pb"></div></fieldset>
+        <fieldset><legend>Finish, up to two</legend><div class="chips" id="pa"></div></fieldset>
+      </details>
+      <form id="call" novalidate>
+        <h3>Now talk it over with her.</h3>
+        <p>One 10-minute call. She has the final say on your juice, and nothing is charged.</p>
+        <div class="two"><div><label for="reach">Your phone number</label><input id="reach" type="tel" autocomplete="tel"></div><div><label for="zip">ZIP code</label><input id="zip" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code"></div></div>
+        <fieldset><legend>Best time to call</legend><div class="chips" id="when"></div></fieldset>
+        <fieldset><legend>Bottles a week</legend><div class="chips" id="count"></div></fieldset>
+        <p class="err" id="err" role="alert"></p>
+        <div class="moves"><button class="btn" type="submit">Ask Aline to call me</button><button class="back" id="again" type="button">Start over</button></div>
+      </form>
+      <div class="note" id="note" tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="aline" id="aline">
+  <div class="film" id="film"></div>
+  <div class="tell">
+    <h2>Meet Aline.</h2>
+    <p class="big">Her perfect day starts at the produce market.</p>
+    <p>She buys what’s in season, brings it home, washes it, preps it, presses it, and writes your label. She’d spend most of her day talking to customers if you let her.</p>
+    <p>It started with her kids. She was home with them, so she stopped buying juice and began making it. Apple first, then orange. Before long nobody in the house would go back to the store kind. Then came neighbors, and a truck driver who kept coming back for the ginger.</p>
+    <a class="link" href="welcome-back.html">Had her juice before? Tell her which one.</a>
+  </div>
+</section>
+
+<section class="week band" id="week">
+  <h2>One call. Then juice every week.</h2>
+  <div class="four" id="four"></div>
+</section>
+
+<section class="juices" id="juices">
+  <div class="wide"><img src="img/row.webp" width="2880" height="1620" alt="Five bottles of fresh juice, each with a different person's name and a different painted label" loading="lazy"><svg id="rowlabels" viewBox="0 0 1600 900" aria-hidden="true"></svg></div>
+  <div class="band">
+    <h2>Four juices. Six finishes. <span id="makes"></span> ways to make it yours.</h2>
+    <div class="lists"><ul id="bases"></ul><ul id="adds"></ul></div>
+    <p class="src">Kale is high in vitamin K, so if you take a blood thinner, <a href="https://nutritionsource.hsph.harvard.edu/vitamin-k/">ask your doctor</a> and tell Aline first.</p>
+  </div>
+</section>
+
+<section class="scan" id="label">
+  <div class="flat"><img src="img/flat.webp" width="1752" height="1314" alt="A bottle lying beside a phone that shows the same painted label" loading="lazy"><svg id="flatlabel" viewBox="0 0 2336 1752" aria-hidden="true"></svg><div class="screen" aria-hidden="true"><canvas id="screen"></canvas><div><b>Maya</b><span>No. 3</span></div></div></div>
+  <div class="text">
+    <h2>Your label is your juice, painted.</h2>
+    <p>The colors come from what’s in your bottle. Change one thing and Aline’s label changes with it, so nobody else has yours.</p>
+    <p>Scan it and it moves. You’ll see what’s inside, why she chose it, and a place to tell her how it was.</p>
+    <a class="btn light" href="juice.html">Open a juice page</a>
+  </div>
+</section>
+
+<section class="pour">
+  <div class="film2"><img src="img/pour.webp" width="1920" height="1080" alt="Beet juice pouring into a glass" loading="lazy"><video id="pour" muted playsinline preload="none" aria-hidden="true"></video></div>
+  <h2>What you have first is the first message you send your body.</h2>
+</section>
+
+<section class="book" id="book">
+  <div class="stand"><img src="img/book.webp" width="1752" height="1314" alt="Aline's book, The First Thing, standing between a halved orange and a lemon" loading="lazy"><div class="cover" id="cover"></div></div>
+  <div class="text">
+    <h2>Start tomorrow morning, on Aline.</h2>
+    <p>The First Thing is her free book of morning juices you can make at home, with the shopping list for each one.</p>
+    <form id="getbook" novalidate><label for="mail">Where should she send it?</label><div class="go1"><input id="mail" type="email" autocomplete="email" placeholder="Your email"><button class="btn" type="submit">Send me the book</button></div><p class="err" id="bookerr" role="alert"></p></form>
+    <a class="link" href="book.html">Look inside</a>
+  </div>
+</section>
+
+<section class="office" id="offices">
+  <div class="wide"><div class="in"><img src="img/fridge.webp" width="2400" height="1350" alt="An office fridge shelf with seven bottles, each made for a different person" loading="lazy"><svg id="fridgelabels" viewBox="0 0 1600 900" aria-hidden="true"></svg></div></div>
+  <div class="band split"><h2>One stop, a whole office.</h2><div><p>Everyone gets their own juice with their own name. They each pay for theirs, and Aline brings them all on the same day each week.</p><a class="btn" href="#talk" data-office>Bring Aline to my office</a></div></div>
+</section>
+
+<section class="words band" id="reviews"><p class="fine" id="sampletag">Made-up samples, to show the layout. Real customer words go here.</p><div class="three" id="words"></div></section>
+
+<section class="last"><canvas id="last" aria-hidden="true"></canvas><div><h2>She’d love to hear from you.</h2><a class="btn light" href="#talk">Talk to Aline</a></div></section>
+</main>
+<footer>
+  <div class="logo" data-logo="#a9cf4a"></div>
+  <p>Fresh pressed juice in metro Detroit. <a href="https://www.instagram.com/alinesvitality/">@alinesvitality</a></p>
+  <p>Juice is food, not medicine. If you’re pregnant, take medication or have a health condition, check with your doctor before you order.</p>
+  <p class="fine" id="preview">Preview only: <a href="juice.html">a customer’s juice page</a>, <a href="kitchen.html">Aline’s kitchen</a>, <a href="book.html">the book</a>.</p>
+</footer>
+<script src="config.js"></script><script src="logo.js"></script><script src="art.js"></script><script src="labels.js"></script><script src="core.js"></script><script src="site.js"></script>
+</body>
+</html>

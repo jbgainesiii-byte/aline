@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your juice from Aline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d0a10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="scanned">
+<main>
+<section class="art">
+  <canvas id="art" aria-hidden="true"></canvas>
+  <a class="logo" href="index.html" data-logo data-line aria-label="Aline's Vitality, home"></a>
+  <div><p id="no"></p><h1 id="who"></h1></div>
+</section>
+<div class="sheet">
+  <section><h2 id="mix"></h2><ul id="in"></ul></section>
+  <section class="from"><h3 id="from"></h3><p class="quote" id="why"></p><p class="voice" id="voice"><i></i><span><b>Her voice note plays here</b>Recorded for each customer</span></p></section>
+  <section class="how">
+    <h2>How was it?</h2>
+    <p>Tell her, and watch your next bottle change.</p>
+    <div class="chips" id="say" role="group" aria-label="How was it?"></div>
+    <div class="nextup"><svg id="nl" viewBox="0 0 260 649" aria-hidden="true"></svg><div aria-live="polite"><h3 id="nn"></h3><p id="nm"></p><p id="nw"></p></div></div>
+    <label for="more">Anything else for Aline?</label><textarea id="more" rows="3" maxlength="400"></textarea>
+    <div class="moves"><button class="btn" id="send" type="button">Tell Aline</button><button class="back" id="skip" type="button">Skip next week</button></div>
+    <div class="note" id="note" tabindex="-1" hidden></div>
+  </section>
+  <section id="past"><h2>So far</h2><div class="shelf" id="shelf"></div></section>
+  <p class="fine" id="tag"></p>
+  <p class="fine">Keep it cold and drink it by the date on the bottle. Juice is food, not medicine. If you’re pregnant, take medication or have a health condition, check with your doctor first.</p>
+</div>
+</main>
+<script src="config.js"></script><script src="logo.js"></script><script src="art.js"></script><script src="labels.js"></script><script src="core.js"></script><script src="juice.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aline's kitchen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d0a10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+<aside>
+  <a class="logo" href="index.html" data-logo aria-label="Aline's Vitality, back to the site"></a>
+  <div class="tabs" role="tablist" aria-label="Kitchen">
+    <button role="tab" id="t-talk" aria-controls="talk">Talk<b id="c-talk"></b></button>
+    <button role="tab" id="t-press" aria-controls="press">Press<b id="c-press"></b></button>
+    <button role="tab" id="t-fill" aria-controls="fill">Fill<b id="c-fill"></b></button>
+    <button role="tab" id="t-labels" aria-controls="labels">Labels<b id="c-labels"></b></button>
+  </div>
+  <p class="made">These customers are made up, to show how a week runs. <button type="button" id="reset">Start the week over</button></p>
+</aside>
+<main>
+  <section id="talk" role="tabpanel" aria-labelledby="t-talk">
+    <div class="queue"><h1 id="talkh"></h1><div id="people"></div></div>
+    <div class="person" id="person" tabindex="-1"></div>
+  </section>
+  <section id="press" role="tabpanel" aria-labelledby="t-press" hidden>
+    <div class="head"><h1 id="pressh"></h1><p id="pressp"></p></div>
+    <div class="tanks" id="tanks"></div>
+    <div class="shop"><div class="head"><h2>One trip to the market.</h2><button class="btn line" type="button" id="copylist">Copy the list</button></div><ul id="list"></ul><p class="fine">Pounds are estimates with 10% extra, until Aline weighs a real batch.</p></div>
+  </section>
+  <section id="fill" role="tabpanel" aria-labelledby="t-fill" hidden><div class="strip" id="strip"></div><div class="station" id="station" tabindex="-1"></div></section>
+  <section id="labels" role="tabpanel" aria-labelledby="t-labels" hidden>
+    <div class="head"><h1 id="labh"></h1><button class="btn" type="button" id="sheet">Print the labels</button></div><p class="fine" id="labnote" role="status"></p>
+    <div class="pairs" id="pairs"></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="config.js"></script><script src="logo.js"></script><script src="art.js"></script><script src="labels.js"></script><script src="core.js"></script><script src="kitchen.js"></script>
+</body>
+</html>

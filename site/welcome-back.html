@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome back to Aline's Vitality</title>
+<meta name="claude:search" content="A short form for past customers of Aline's Vitality, a fresh pressed juice maker. They say which juice they used to get, share what they remember about it, choose whether their words can be shared, and ask for it again.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Had Aline's juice before? Tell her which one was yours.">
+<meta name="theme-color" content="#d9a02f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="past">
+<header><a class="logo" href="index.html" data-logo data-line aria-label="Aline's Vitality, home"></a></header>
+<main>
+  <div><h1>Which one was yours?</h1><p class="lead">Aline is getting ready to press juice again, and she’s starting with the people who had it first. This takes about two minutes.</p></div>
+  <div class="card">
+  <form id="wb" novalidate>
+    <div><label for="name">Your name</label><input type="text" id="name" autocomplete="name"></div>
+    <fieldset><legend>What did you used to get?</legend><div class="chips" id="had"></div></fieldset>
+    <div><label for="mem">What do you remember about it?</label><p class="hint">The taste, the bottle, when you’d drink it. Your own words are perfect.</p><textarea id="mem" rows="4"></textarea></div>
+    <div><label for="why">What kept you coming back?</label><textarea id="why" rows="3"></textarea></div>
+    <fieldset><legend>Can Aline share your words?</legend><p class="hint">On her website or social pages.</p><div class="chips" id="ok"></div></fieldset>
+    <fieldset><legend>Want it again?</legend><div class="chips" id="want"></div></fieldset>
+    <div><label for="reach">Best phone or email</label><input type="text" id="reach"></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Send it to Aline</button>
+  </form>
+  <div class="note" id="note" tabindex="-1" hidden></div>
+  </div>
+</main>
+<script src="config.js"></script><script src="logo.js"></script><script src="art.js"></script><script src="labels.js"></script><script src="core.js"></script><script src="back.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
